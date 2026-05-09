@@ -1,0 +1,224 @@
+<section class="roulette-section">
+
+<h1>💀 Healthcare Roulette</h1>
+
+<p class="subtitle">
+Tap the button to generate your healthcare fate.
+</p>
+
+<button onclick="spinRoulette()" class="roulette-btn">
+🎰 SPIN
+</button>
+
+<div class="card" id="resultCard">
+
+<div class="emoji" id="emoji">🩺</div>
+
+<h2 id="condition">
+Your diagnosis appears here
+</h2>
+
+<p id="bill">
+Hospital bill: $0
+</p>
+
+<p id="insurance">
+Insurance response...
+</p>
+
+<p id="reaction">
+Emotional damage level...
+</p>
+
+</div>
+
+</section>
+
+<style>
+
+body{
+background:#0a0a0a;
+font-family:Arial, sans-serif;
+}
+
+.roulette-section{
+text-align:center;
+padding:80px 20px;
+color:white;
+}
+
+h1{
+font-size:4rem;
+margin-bottom:10px;
+background:linear-gradient(90deg,#00f5ff,#ff00ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+color:#aaa;
+margin-bottom:40px;
+font-size:1.2rem;
+}
+
+.roulette-btn{
+background:linear-gradient(135deg,#ff00ea,#00f5ff);
+border:none;
+padding:18px 40px;
+font-size:1.3rem;
+font-weight:bold;
+border-radius:20px;
+cursor:pointer;
+color:white;
+transition:0.25s;
+box-shadow:0 0 25px rgba(255,0,234,0.5);
+}
+
+.roulette-btn:hover{
+transform:scale(1.08) rotate(-1deg);
+box-shadow:0 0 40px rgba(0,245,255,0.7);
+}
+
+.card{
+margin:50px auto;
+max-width:600px;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.1);
+padding:40px;
+border-radius:30px;
+transition:0.3s;
+min-height:260px;
+}
+
+.emoji{
+font-size:4rem;
+margin-bottom:10px;
+animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-8px);}
+100%{transform:translateY(0px);}
+}
+
+#condition{
+font-size:2rem;
+margin-bottom:20px;
+}
+
+#bill{
+font-size:1.5rem;
+color:#ff4d6d;
+font-weight:bold;
+}
+
+#insurance{
+margin-top:15px;
+font-size:1.2rem;
+color:#7ee787;
+}
+
+#reaction{
+margin-top:20px;
+font-size:1.4rem;
+font-weight:bold;
+color:#ffd60a;
+}
+
+</style>
+
+<script>
+
+const outcomes = [
+
+{
+emoji:"🤧",
+condition:"You got the flu",
+bill:"$4,200",
+insurance:"Insurance covered: $17",
+reaction:"bro you're cooked 💀"
+},
+
+{
+emoji:"🦴",
+condition:"You broke your ankle",
+bill:"$18,900",
+insurance:"Out-of-network hospital detected",
+reaction:"financially devastated 😭"
+},
+
+{
+emoji:"🚑",
+condition:"Ambulance ride",
+bill:"$7,600",
+insurance:"Claim denied instantly",
+reaction:"america moment 🇺🇸"
+},
+
+{
+emoji:"🫀",
+condition:"Minor heart issue",
+bill:"$44,000",
+insurance:"Pre-authorization missing",
+reaction:"your wallet flatlined 💳"
+},
+
+{
+emoji:"🦷",
+condition:"Emergency dental surgery",
+bill:"$12,300",
+insurance:"Dental not included",
+reaction:"nahhh 💀"
+},
+
+{
+emoji:"😎",
+condition:"Routine checkup",
+bill:"$980",
+insurance:"You still owe $740",
+reaction:"best case scenario honestly"
+},
+
+{
+emoji:"🧠",
+condition:"Therapy appointment",
+bill:"$350",
+insurance:"Next available therapist: 2029",
+reaction:"mental health update unavailable"
+}
+
+];
+
+function spinRoulette(){
+
+const random =
+outcomes[Math.floor(Math.random()*outcomes.length)];
+
+document.getElementById("emoji").innerHTML =
+random.emoji;
+
+document.getElementById("condition").innerHTML =
+random.condition;
+
+document.getElementById("bill").innerHTML =
+"Hospital bill: " + random.bill;
+
+document.getElementById("insurance").innerHTML =
+random.insurance;
+
+document.getElementById("reaction").innerHTML =
+random.reaction;
+
+document.getElementById("resultCard").style.transform =
+"scale(1.03)";
+
+setTimeout(()=>{
+document.getElementById("resultCard").style.transform =
+"scale(1)";
+},200);
+
+}
+
+</script>
